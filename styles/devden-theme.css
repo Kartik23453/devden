@@ -167,11 +167,15 @@ body::before {
   width: min(500px, 86vw);
   opacity: 0;
   transition: opacity .55s ease;
-  padding: 1.8rem 2.2rem;
-  border: 1px solid rgba(200, 60, 0, .18);
-  border-radius: 3px;
-  background: rgba(6, 1, 0, .72);
-  backdrop-filter: blur(8px)
+  padding: 2.2rem 2.5rem;
+  border: 1px solid rgba(255, 69, 0, 0.25);
+  border-radius: 4px;
+  background: 
+    linear-gradient(rgba(6, 1, 0, 0.78), rgba(15, 2, 0, 0.85)),
+    url('../assets/fire-1.gif') center center / cover no-repeat;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(255, 60, 0, 0.05);
+  overflow: hidden;
 }
 
 .ch.on {
