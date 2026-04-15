@@ -2,7 +2,7 @@
 (function () {
   const sd = document.getElementById('sd'), si = document.getElementById('si'), cv = document.getElementById('cave-canvas'), ctx = cv.getContext('2d');
   const intro = document.getElementById('cave-intro'), hint = document.getElementById('cave-hint'), chbox = document.getElementById('chbox');
-    const chs = [document.getElementById('ch0'), document.getElementById('ch1'), document.getElementById('ch2')];
+    const chs = [document.getElementById('ch0'), document.getElementById('ch1'), document.getElementById('ch2'), document.getElementById('ch3')];
     const tfill = document.getElementById('tfill'), fin = document.getElementById('cave-final'), cur = document.getElementById('cave-cursor');
     const entrance = document.getElementById('cave-entrance'), mainSite = document.getElementById('main-site');
     let W, H; function resize() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight } resize(); window.addEventListener('resize', resize);
@@ -10,7 +10,7 @@
     // Procedural fire canvas
     const embers = []; for (let i = 0; i < 60; i++)embers.push({ x: Math.random() * W, y: Math.random() * H, s: Math.random() * 3 + .5, sp: Math.random() * 1.5 + .3, a: Math.random(), d: Math.random() * 2 - 1, h: Math.random() * 30 + 10 });
     function drawFire() {
-      ctx.fillStyle = 'rgba(5,1,0,.15)'; ctx.fillRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W, H);
       for (let e of embers) {
         e.y -= e.sp; e.x += e.d * .3; e.a = Math.max(0, e.a - .002);
         if (e.y < -10 || e.a <= 0) { e.y = H + 10; e.x = Math.random() * W; e.a = Math.random() * .8 + .2; e.d = Math.random() * 2 - 1 }
@@ -26,23 +26,28 @@
     let fireRAF; function fireLoop() { drawFire(); fireRAF = requestAnimationFrame(fireLoop) } fireLoop();
 
     // Custom cursor
-    document.addEventListener('mousemove', e => { if (cur) { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px' } });
+    document.addEventListener('mousemove', e => {
+      if (cur) { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px' }
+    });
 
     // Scroll handler
     sd.addEventListener('scroll', function () {
       const st = sd.scrollTop, sh = si.offsetHeight - window.innerHeight, p = Math.min(st / sh, 1);
       // Torch fill
       if (tfill) tfill.style.height = (p * 100) + '%';
+      // Background parallax
+      const bg = document.getElementById('cave-rock-bg');
+      if (bg) bg.style.transform = `scale(${1 + p * 0.2}) translateY(${p * 400}px)`;
       // Intro fade (0-8%)
       if (intro) intro.style.opacity = p < .08 ? 1 - p / .08 : 0;
       if (hint) hint.style.opacity = p < .06 ? 1 - p / .06 : 0;
       // Chapter transitions
-      const ranges = [[.10, .30], [.35, .55], [.60, .80]];
+      const ranges = [[.08, .26], [.28, .46], [.48, .66], [.68, .86]];
       chs.forEach((c, i) => {
         if (!c) return;
         const [s, e] = ranges[i], mid = (s + e) / 2, half = (e - s) / 2;
-        const d = Math.abs(p - mid) / half, o = Math.max(0, 1 - d * 1.3);
-        c.style.opacity = o; c.classList.toggle('on', o > .3);
+        const d = Math.abs(p - mid) / half, o = Math.max(0, 1 - d * 0.95);
+        c.style.opacity = o; c.classList.toggle('on', o > .2);
       });
       // Final screen (85%+)
       if (fin) {

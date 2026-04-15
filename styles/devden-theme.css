@@ -74,11 +74,31 @@ body::before {
   transition: width .1s, height .1s
 }
 
+#cave-rock-bg {
+  position: fixed;
+  inset: -500px -10% -10% -10%;
+  z-index: -2;
+  background: url('../assets/rock037_color.jpg') center center / 600px repeat;
+  opacity: 0.95;
+  filter: brightness(0.65) contrast(1.1) saturate(0.8);
+  transition: transform 0.1s ease-out;
+}
+
+#cave-rock-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/rock037_ao.jpg') center center / 600px repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+}
+
 #cave-canvas {
   display: block;
   position: fixed;
   inset: 0;
-  z-index: 0
+  z-index: 0;
+  pointer-events: none;
 }
 
 #sd {
